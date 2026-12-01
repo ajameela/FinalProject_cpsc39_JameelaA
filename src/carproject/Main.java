@@ -146,8 +146,12 @@ public class Main {
 
 			// ^^ Tells me where Project file we will be looking at. In this case:
 			// C:\Users\JummiTheDummi\eclipse-workspace\CarProjectPractice
+			
+			File fileObj = new File(filename);
+			System.out.println("Looking for: " + fileObj.getAbsolutePath());
+			Scanner file = new Scanner(fileObj);
 
-			Scanner file = new Scanner(new File(filename));
+			// ** Scanner file = new Scanner(new File(filename));
 
 			// Skips first line *the headers*
 			file.nextLine();
