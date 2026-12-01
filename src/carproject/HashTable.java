@@ -75,8 +75,8 @@ public class HashTable<K, V> {
 	   return null; // Key not found
 	}
 
-	   public boolean contains(K key) {
-	      return get(key) != null;
-	   }
+	public boolean contains(K key) {
+      return get(key) != null;
+   }
 
 }

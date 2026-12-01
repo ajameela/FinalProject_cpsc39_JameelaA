@@ -89,9 +89,9 @@ public class Main {
 			System.out.println("1. Display Cars");
 			System.out.println("2. Average Year");
 			System.out.println("3. Find By Year");
-			System.out.println("4. Oldest Car");
-			System.out.println("5. Newest Car");
-			System.out.println("6. Count by Brand");
+			System.out.println("4. Oldest Cars");
+			System.out.println("5. Newest Cars");
+			System.out.println("6. Number of Cars by Brand");
 			System.out.println("7. Exit");
 
 			choice = input.nextInt();
@@ -217,7 +217,7 @@ public class Main {
 
 		System.out.println();
 		System.out.println("Newest Year: " + newestYear);
-		System.out.println("Here are all the car with that same year:");
+		System.out.println("Here are all the cars with that same year:");
 		
 		for (PrCar car : cars) {
 
@@ -243,7 +243,7 @@ public class Main {
 
 		System.out.println();
 		System.out.println("Oldest Year: " + oldestYear);
-		System.out.println("Here are all the car with that same year:");
+		System.out.println("Here are all the cars with that same year:");
 		
 		for (PrCar car : cars) {
 
@@ -290,7 +290,7 @@ public class Main {
 		if (count == null)
 			System.out.println("No cars found for " + searchedBrand);
 		else
-			System.out.println("Current Brand Count: " + count);
+			System.out.println("Current Count: " + count);
 
 	}
 
