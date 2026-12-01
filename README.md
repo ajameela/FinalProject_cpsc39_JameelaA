@@ -7,7 +7,8 @@ Added 2 java classes for the implementation of a Hash Table.
 Added to the display option "6. Number of Cars by Brand" to output the current inventory of cars with that specific brand.
 	Based on the users input.
 	
-Added to the display menu option "7. Sort Cars by Year" where it uses mergeSort to sort the whole list by year 
+Added to the display menu option "7. Sort Cars by Year" where it uses mergeSort to sort the whole list by year and print out
+	Without disrupting original list. 
 
 Changed:
 	
