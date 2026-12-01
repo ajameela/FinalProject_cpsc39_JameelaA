@@ -5,5 +5,4 @@
  * 
  */
 module FinalProjectTemplate {
-	exports carproject;
 }
