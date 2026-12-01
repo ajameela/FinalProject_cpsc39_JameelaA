@@ -84,7 +84,7 @@ public class Main {
 //
 //		System.out.println(test.get("Toyota"));
 
-		while (choice != 7) {
+		while (choice != 8) {
 			System.out.println();
 			System.out.println("1. Display Cars");
 			System.out.println("2. Average Year");
@@ -92,7 +92,8 @@ public class Main {
 			System.out.println("4. Oldest Cars");
 			System.out.println("5. Newest Cars");
 			System.out.println("6. Number of Cars by Brand");
-			System.out.println("7. Exit");
+			System.out.println("7. Sort Cars by Year");
+			System.out.println("8. Exit");
 
 			choice = input.nextInt();
 
@@ -128,6 +129,9 @@ public class Main {
 			    String brand = input.next().toLowerCase();
 			    
 			    countBrands(cars, brand);
+			}
+			if (choice == 7) {
+				CarSorter.viewCarsSortedByYear(cars);
 			}
 
 		}
