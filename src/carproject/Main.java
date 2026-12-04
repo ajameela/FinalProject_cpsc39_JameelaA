@@ -84,7 +84,7 @@ public class Main {
 //
 //		System.out.println(test.get("Toyota"));
 
-		while (choice != 8) {
+		while (choice != 9) {
 			System.out.println();
 			System.out.println("1. Display Cars");
 			System.out.println("2. Average Year");
@@ -93,7 +93,8 @@ public class Main {
 			System.out.println("5. Newest Cars");
 			System.out.println("6. Number of Cars by Brand");
 			System.out.println("7. Sort Cars by Year");
-			System.out.println("8. Exit");
+			System.out.println("8. Service Car"); // add another cvs file 
+			System.out.println("9. Exit");
 
 			choice = input.nextInt();
 
@@ -272,7 +273,8 @@ public class Main {
 		System.out.println("Toyotas: " + count);
 
 	}
-
+	
+	
 	public static void countBrands(ArrayList<PrCar> cars, String searchedBrand) {
 
 		HashTable<String, Integer> brandCounts = new HashTable<>();

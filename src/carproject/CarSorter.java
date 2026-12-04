@@ -1,9 +1,11 @@
 package carproject;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 
 public class CarSorter {
 	
+	//Sorts the entire list by year from oldest to newest
 	public static void sortByYear(ArrayList<PrCar> cars) {
 		
 		if (cars == null || cars.size() <= 1) {
@@ -14,6 +16,7 @@ public class CarSorter {
 		mergeSort(cars, 0, cars.size() - 1);
 	}
 	
+	// Displays the sorted cars after using sortByYear()
 	public static void viewCarsSortedByYear(ArrayList<PrCar> cars) {
 		if (cars == null || cars.isEmpty()) {
 			System.out.println("No cars to display.");
