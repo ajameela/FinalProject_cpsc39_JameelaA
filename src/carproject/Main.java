@@ -5,6 +5,8 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.Scanner;
 
+
+
 public class Main {
 
 	public static void main(String[] args) {
@@ -84,17 +86,18 @@ public class Main {
 //
 //		System.out.println(test.get("Toyota"));
 
-		while (choice != 9) {
+		while (choice != 10) {
 			System.out.println();
 			System.out.println("1. Display Cars");
 			System.out.println("2. Average Year");
 			System.out.println("3. Find By Year");
 			System.out.println("4. Oldest Cars");
 			System.out.println("5. Newest Cars");
-			System.out.println("6. Number of Cars by Brand");
-			System.out.println("7. Sort Cars by Year");
-			System.out.println("8. Service Car"); // add another cvs file 
-			System.out.println("9. Exit");
+			System.out.println("6. Count by Brand");
+			System.out.println("7. Sort by Year");
+			System.out.println("8. Search by Brand");
+			System.out.println("9. Service Car"); // add another cvs file to save queue of cars/clients coming in
+			System.out.println("10. Exit");
 
 			choice = input.nextInt();
 
@@ -131,8 +134,17 @@ public class Main {
 			    
 			    countBrands(cars, brand);
 			}
+			
 			if (choice == 7) {
 				CarSorter.viewCarsSortedByYear(cars);
+			}
+			
+			if (choice == 8) {
+				System.out.println("Enter Brand: ");
+				String brand = input.next();
+				
+				// Uses insertion sort and binary search
+				CarSorter.searchByBrand(cars, brand);
 			}
 
 		}
@@ -148,8 +160,8 @@ public class Main {
 		try {
 
 			// System.out.println(System.getProperty("user.dir"));
-
-			// ^^ Tells me where Project file we will be looking at. In this case:
+			// ^^ Told me where Project file we will be looking at before commenting out. 
+			// In this case:
 			// C:\Users\JummiTheDummi\eclipse-workspace\CarProjectPractice
 			
 			Scanner file = new Scanner(new File(filename));
@@ -194,7 +206,7 @@ public class Main {
 			System.out.println("File not found");
 		}
 	}
-
+	
 	public static int averageYear(ArrayList<PrCar> cars) {
 
 		int totalYear = 0;
@@ -259,20 +271,6 @@ public class Main {
 
 	}
 
-	public static void countToyota(ArrayList<PrCar> cars) {
-
-		int count = 0;
-
-		for (PrCar car : cars) {
-			if (car.getBrand().equals("Toyota")) {
-				count++;
-			}
-		}
-
-		System.out.println();
-		System.out.println("Toyotas: " + count);
-
-	}
 	
 	
 	public static void countBrands(ArrayList<PrCar> cars, String searchedBrand) {

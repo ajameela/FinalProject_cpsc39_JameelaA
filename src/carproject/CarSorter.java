@@ -1,9 +1,73 @@
 package carproject;
 
 import java.util.ArrayList;
-import java.util.Comparator;
+
+
 
 public class CarSorter {
+	
+	public static void searchByBrand(ArrayList<PrCar> cars, String brand) {
+		
+		// Made a copy so we do not mess with original
+		ArrayList<PrCar> sortedCars = new ArrayList<>(cars);
+		
+		insertionSort(sortedCars);
+		
+		int index = binarySearch(sortedCars, brand);
+		
+		if(index == -1) {
+			System.out.println("Brand not found.");
+			return;
+		}
+		
+		//look before this index and find where the index no longer equals the name of the brand
+		int start = index; 
+		while(start > 0 && sortedCars.get(start - 1).getBrand().equalsIgnoreCase(brand)) {
+			start--;
+		}		
+		
+		//print out all the branded cars
+		while (start < sortedCars.size() && sortedCars.get(start).getBrand().equalsIgnoreCase(brand)){
+			System.out.println(sortedCars.get(start));
+			start++;
+		}
+		
+	}
+	
+	public static void insertionSort(ArrayList<PrCar> cars) {
+		for (int i = 1; i < cars.size(); i++) {
+			int j = i;
+//	         while (j > 0 && numbers[j] < numbers[j - 1]) {
+			while (j > 0 && cars.get(j).getBrand().compareToIgnoreCase(cars.get(j - 1).getBrand()) < 0) {
+				// Swap numbers[j] and numbers [j - 1]
+				PrCar temp = cars.get(j);
+				// numbers[j] = numbers[j + 1];
+				cars.set(j, cars.get(j - 1));
+				// numbers[j + 1] = temp;
+				cars.set(j - 1, temp);
+				j--;
+			}
+		}
+	}
+	
+	public static int binarySearch(ArrayList<PrCar> cars, String key) {
+		int low = 0;
+		int high = cars.size() - 1;
+
+		while (high >= low) {
+			int mid = (high + low) / 2;
+			
+			if (cars.get(mid).getBrand().compareToIgnoreCase(key) < 0) {
+				low = mid + 1;
+			} else if (cars.get(mid).getBrand().compareToIgnoreCase(key) > 0) {
+				high = mid - 1;
+			} else {
+				return mid;
+			}
+		}
+
+		return -1; // not found
+	}
 	
 	//Sorts the entire list by year from oldest to newest
 	public static void sortByYear(ArrayList<PrCar> cars) {
