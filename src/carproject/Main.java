@@ -116,9 +116,12 @@ public class Main {
 			    
 			    serviceQueue.enqueue(customerCar);
 			    
+			    //saves the the queue'd car into a csv file
+			    saveServiceCar(customerCar);
+			    
 			    System.out.println();
 			    System.out.println("Thank you, " + customerName + "!");
-			    System.out.println(customerCar + " has been added to the Service Queue.");
+			    System.out.println(customerCar + "\nhas been added to the Service Queue.");
 			    
 			    System.out.println();
 			    System.out.println("Current Service Queue: ");
