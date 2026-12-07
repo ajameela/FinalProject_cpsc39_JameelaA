@@ -4,73 +4,16 @@ import java.util.ArrayList;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.Scanner;
-
-
+import java.io.FileWriter;
+import java.io.IOException;
 
 public class Main {
 
 	public static void main(String[] args) {
 
-//		PrCar car1 = new PrCar("1", "Toyota", "Corolla", 2020, "Petrol", "White", 18.5);
-//		PrCar car2 = new PrCar("2", "Chevy", "Silverado", 2027, "Petrol", "Red", 25.5);
-//		PrCar car3 = new PrCar("3", "Kia", "IDK", 2023, "Hybrid", "Red", 15.5);
-//
-//		System.out.println(car1);
-//		System.out.println(car1.getBrand());
-//
-//		cars.add(car1);
-//		cars.add(car2);
-//		cars.add(car3);
-//
-//		for (PrCar car : cars) {
-//			System.out.println(car);
-//		}
-//
-//		System.out.println(cars.size());
-//		
-//		System.out.println(cars.get(0));
-//		
-//		System.out.println(cars.get(0).getColor());
-//		
-//		for (PrCar car : cars) {
-//			System.out.println(car.getMileage());
-//		}
-//		
-//		int totalYear = 0;
-//		int average = 0;
-//		
-//		for(PrCar car : cars) {
-//			totalYear += car.getYear();
-//			
-//		}
-//		
-//		average = totalYear / cars.size();
-//		System.out.println(average);
-//
-//		newestYear(cars);
-//		oldestYear(cars);
-//		countToyota(cars);
-//		findBrand(cars, "Kia");
-//		findYear(cars, 2027);
-//		
-//		int avg = averageYear(cars);
-//		System.out.println(avg);
-//		
-//		String line = "7,Honda,Civic,2022,Gasoline,Black,25.5";
-//		
-//		String[] parts = line.split(",");
-//		
-//	    PrCar carFromLine = new PrCar(parts[0], parts[1], parts[2], Integer.parseInt(parts[3]), parts[4], parts[5], Double.parseDouble(parts[6]));
-//	    
-//	    System.out.println();
-//	    System.out.println(carFromLine);
-//	    System.out.println();	    
-//
-//		loadPracticeFile();
-//
-//		
-//		
 		ArrayList<PrCar> cars = loadCars("Car_Data.csv");
+		
+		ServiceQueue serviceQueue = new ServiceQueue();
 
 		System.out.println(cars.get(0));
 		System.out.println(cars.get(1999));
@@ -90,11 +33,11 @@ public class Main {
 			System.out.println();
 			System.out.println("1. Display Cars");
 			System.out.println("2. Average Year");
-			System.out.println("3. Find By Year");
+			System.out.println("3. Cars in the Chosen Year");
 			System.out.println("4. Oldest Cars");
 			System.out.println("5. Newest Cars");
 			System.out.println("6. Count by Brand");
-			System.out.println("7. Sort by Year");
+			System.out.println("7. Ordered by Year");
 			System.out.println("8. Search by Brand");
 			System.out.println("9. Service Car"); // add another cvs file to save queue of cars/clients coming in
 			System.out.println("10. Exit");
@@ -146,11 +89,62 @@ public class Main {
 				// Uses insertion sort and binary search
 				CarSorter.searchByBrand(cars, brand);
 			}
+			
+			if (choice == 9) {
+				
+				// clears the left over data after choosing 9
+				input.nextLine();
+				
+				System.out.print("Customer Name: ");
+			    String customerName = input.nextLine();
+
+			    System.out.print("Brand: ");
+			    String brand = input.nextLine();
+
+			    System.out.print("Model: ");
+			    String model = input.nextLine();
+
+			    System.out.print("Year: ");
+			    int year = input.nextInt();
+			    
+			    input.nextLine();			    		    		    
+
+			    System.out.print("Service Reason: ");
+			    String reason = input.nextLine();
+			    
+			    ServiceCar customerCar = new ServiceCar(customerName, brand, model, year, reason);
+			    
+			    serviceQueue.enqueue(customerCar);
+			    
+			    System.out.println();
+			    System.out.println("Thank you, " + customerName + "!");
+			    System.out.println(customerCar + " has been added to the Service Queue.");
+			    
+			    System.out.println();
+			    System.out.println("Current Service Queue: ");
+			    serviceQueue.printQueue();
+			}
 
 		}
 
 		input.close();
 
+	}
+	
+	public static void saveServiceCar(ServiceCar car) {
+
+	    try {
+	        FileWriter writer =
+	                new FileWriter("ServiceList.csv", true);
+
+	        writer.write(car.getCustomerName() + "," + car.getBrand() + "," + car.getModel() + "," + 
+	        		car.getYear() + "," + car.getServiceReason() + "\n");
+
+	        writer.close();
+
+	    } catch (IOException e) {
+	        System.out.println("Error saving service car.");
+	    }
 	}
 
 	public static ArrayList<PrCar> loadCars(String filename) {
@@ -321,7 +315,7 @@ public class Main {
 			}
 		}
 
-		// In the case that there is NO car found with that Year.
+		// In case there are NO cars found with that Year.
 		if (!found) {
 			System.out.println("No cars found.");
 		}
