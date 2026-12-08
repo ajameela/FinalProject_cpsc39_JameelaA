@@ -1,3 +1,15 @@
+/*
+Author: Jameela Ahmed
+
+Class: ServiceCar.java
+
+Description:
+Class will represent a customers car object
+Stores the car information that will provided by the user
+Has getters and setters and toString.
+*/
+
+
 package carproject;
 
 public class ServiceCar {

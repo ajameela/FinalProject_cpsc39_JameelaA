@@ -1,3 +1,14 @@
+/*
+Author: Jameela Ahmed
+Class: HashTableItem.java
+
+Description:
+This class shows a single item stored within the hash table
+Each will have a key which is the brand 
+And a value that will be the counter of the amount of brands
+next will be a referenced to the next node creating a chain.
+*/
+
 package carproject;
 
 public class HashTableItem<K, V> {

@@ -1,4 +1,15 @@
+/*
+Author: Jameela Ahmed
+Class: PrCar.java
+
+Description:
+Creates the car objects of the program
+Stores info like Car ID, brand, model, year, etc
+Includes functions for getting and setting car info
+*/
+
 package carproject;
+
 
 public class PrCar {
 
@@ -10,6 +21,8 @@ public class PrCar {
 	private String color;
 	private double mileage;
 
+	// This is the constructor for the car object that 
+	// we can use later to initialize car objects from user input
 	public PrCar(String carID, String brand, String model, int year, String fuelType, String color, double mileage) {
 		super();
 		this.carID = carID;
@@ -77,6 +90,8 @@ public class PrCar {
 		this.mileage = mileage;
 	}
 
+	//Returns a formated output more readable to humans
+	//Otherwise it would output a reference to the memory address.
 	@Override
 	public String toString() {
 		return "PrCar [carID= " + carID + ", brand= " + brand + ", model= " + model + ", year= " + year + ", fuelType= "

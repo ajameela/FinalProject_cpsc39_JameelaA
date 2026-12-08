@@ -1,3 +1,19 @@
+/*
+Author: Jameela Ahmed
+Class: Main.java
+
+Description:
+This class will run the whole car project 
+
+Allows the user to view, search, sort, 
+and count cars from a cvs file
+
+Also has a Service Car feature that customers can 
+add their car for servicing and uses the FIFO principle
+Then saves the queue to a different csv file.
+*/
+
+
 package carproject;
 
 import java.util.ArrayList;
@@ -11,6 +27,8 @@ public class Main {
 
 	public static void main(String[] args) {
 
+		// load the csv file into the arraylist of PrCar objects called cars 
+		//This list will be utilized throughout the file
 		ArrayList<PrCar> cars = loadCars("Car_Data.csv");
 		
 		ServiceQueue serviceQueue = new ServiceQueue();
@@ -24,9 +42,7 @@ public class Main {
 
 //		Tested to see if the hashtable works 
 //		HashTable<String, Integer> test = new HashTable<>();
-//
 //		test.insert("Toyota", 5);
-//
 //		System.out.println(test.get("Toyota"));
 
 		while (choice != 10) {
@@ -39,7 +55,7 @@ public class Main {
 			System.out.println("6. Count by Brand");
 			System.out.println("7. Ordered by Year");
 			System.out.println("8. Search by Brand");
-			System.out.println("9. Service Car"); // add another cvs file to save queue of cars/clients coming in
+			System.out.println("9. Service Car");
 			System.out.println("10. Exit");
 
 			choice = input.nextInt();
@@ -134,6 +150,8 @@ public class Main {
 
 	}
 	
+	
+	// Method that allows us to save each car that is put into Queue for servicing
 	public static void saveServiceCar(ServiceCar car) {
 
 	    try {
@@ -150,16 +168,13 @@ public class Main {
 	    }
 	}
 
+	// Loads the car data from the csv file
 	public static ArrayList<PrCar> loadCars(String filename) {
 
 		ArrayList<PrCar> cars = new ArrayList<>();
 
 		try {
 
-			// System.out.println(System.getProperty("user.dir"));
-			// ^^ Told me where Project file we will be looking at before commenting out. 
-			// In this case:
-			// C:\Users\JummiTheDummi\eclipse-workspace\CarProjectPractice
 			
 			Scanner file = new Scanner(new File(filename));
 
@@ -190,20 +205,8 @@ public class Main {
 
 	}
 
-	public static void loadPracticeFile() {
-		try {
-			Scanner file = new Scanner(new File("practice.txt"));
-
-			String line = file.nextLine();
-			System.out.println(line);
-
-			file.close();
-
-		} catch (FileNotFoundException e) {
-			System.out.println("File not found");
-		}
-	}
 	
+	// Returns the average year of the whole list
 	public static int averageYear(ArrayList<PrCar> cars) {
 
 		int totalYear = 0;
@@ -219,6 +222,8 @@ public class Main {
 
 	}
 
+	// Returns the year of the newest cars in inventory 
+	// along with the list of car objects with that year
 	public static void newestYear(ArrayList<PrCar> cars) {
 		int newestYear = cars.get(0).getYear();
 
@@ -242,6 +247,7 @@ public class Main {
 
 	}
 
+	// Linearly searches through the list and finds what the oldest year would be
 	public static void oldestYear(ArrayList<PrCar> cars) {
 		int oldestYear = cars.get(0).getYear();
 
@@ -269,7 +275,7 @@ public class Main {
 	}
 
 	
-	
+	// Returns count of cars with a certain brand, input from the user.
 	public static void countBrands(ArrayList<PrCar> cars, String searchedBrand) {
 
 		HashTable<String, Integer> brandCounts = new HashTable<>();
@@ -295,17 +301,8 @@ public class Main {
 
 	}
 
-	public static void findBrand(ArrayList<PrCar> cars, String brand) {
 
-		for (PrCar car : cars) {
-			if (car.getBrand().equalsIgnoreCase(brand)) {
-				System.out.println();
-				System.out.println(car);
-			}
-		}
-
-	}
-
+	// Returns all car objects with the year from user input
 	public static void findYear(ArrayList<PrCar> cars, int year) {
 		boolean found = false;
 

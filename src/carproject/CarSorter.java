@@ -1,3 +1,14 @@
+/*
+Author: Jameela Ahmed
+Class: CarSorter.java
+
+Description:
+Class has different sorting and searching algorithms
+This is used through the Car Inventory program
+MergeSort, Merge, Insertion Sort, Binary Search
+Got these algorithms from Zybooks and adjusted to take in car objects
+*/
+
 package carproject;
 
 import java.util.ArrayList;
@@ -6,6 +17,9 @@ import java.util.ArrayList;
 
 public class CarSorter {
 	
+	// Searches through the list of car objects with Binary search
+	// after it is sorted using Insertion Sort 
+	// Outputs all car objects to the user
 	public static void searchByBrand(ArrayList<PrCar> cars, String brand) {
 		
 		// Made a copy so we do not mess with original
@@ -34,10 +48,13 @@ public class CarSorter {
 		
 	}
 	
+	
+	// Sorts the car objects alphabetically by brand
+	// Time Complexity: Θ(n^2)
 	public static void insertionSort(ArrayList<PrCar> cars) {
 		for (int i = 1; i < cars.size(); i++) {
 			int j = i;
-//	         while (j > 0 && numbers[j] < numbers[j - 1]) {
+			// while (j > 0 && numbers[j] < numbers[j - 1]) {
 			while (j > 0 && cars.get(j).getBrand().compareToIgnoreCase(cars.get(j - 1).getBrand()) < 0) {
 				// Swap numbers[j] and numbers [j - 1]
 				PrCar temp = cars.get(j);
@@ -50,6 +67,8 @@ public class CarSorter {
 		}
 	}
 	
+	// Searches for the car object with the same name as the key
+	// Time Complexity: Θ(log(n))
 	public static int binarySearch(ArrayList<PrCar> cars, String key) {
 		int low = 0;
 		int high = cars.size() - 1;
@@ -95,6 +114,10 @@ public class CarSorter {
 		}
 	}
 	
+	// Splits up each object from the array list
+	// Until they are by themselves
+	// Then calls on merge() to bring them all back together in order.
+	// Time Complexity: Θ(n log(n))
 	public static void mergeSort(ArrayList<PrCar> cars, int leftFirst, int rightLast) {
 		if (leftFirst >= rightLast)
 			return;
@@ -106,6 +129,9 @@ public class CarSorter {
 		merge(cars, leftFirst, mid, rightLast);
 	}
 	
+	// Compares 2 car objects, which ever object has the year with the least gets put in first
+	// Does this comparison and merging until there is only 1 list again
+	// This time its in order
 	public static void merge(ArrayList<PrCar> cars, int leftFirst, int leftLast, int rightLast) {
 		int mergedSize = rightLast - leftFirst + 1;
 		
